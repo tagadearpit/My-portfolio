@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --surface-canvas: #05070a;
+  --surface-elevated: #0b0f14;
+  --surface-card: #0d1219;
+  --surface-hover: #121923;
+  --border-hairline: #1a222e;
+  --border-strong: #263242;
+  --ink-primary: #f2f5f8;
+  --ink-secondary: #9aa6b5;
+  --ink-muted: #687484;
+  --accent-mint: #2dd4bf;
+  --accent-cyan: #22d3ee;
+  --accent-violet: #8b5cf6;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  margin: 0;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural dot/grid background for non-canvas sections */
+.lab-grid-surface {
+  background-image:
+    linear-gradient(to right, rgba(45, 212, 191, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(45, 212, 191, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Atmospheric hero radial glow */
+.hero-atmosphere {
+  background:
+    radial-gradient(60% 55% at 72% 45%, rgba(45, 212, 191, 0.09) 0%, rgba(34, 211, 238, 0.03) 45%, transparent 72%),
+    radial-gradient(45% 40% at 22% 20%, rgba(56, 189, 248, 0.045) 0%, transparent 65%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-mint);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2dd4bf;
+}

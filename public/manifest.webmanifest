@@ -1,0 +1,16 @@
+{
+  "name": "Arpit Tagade — Systems in Motion",
+  "short_name": "Arpit Tagade",
+  "description": "Interactive 3D engineering portfolio of Arpit Tagade, Full-Stack AI Engineer & Hardware Developer.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#05070a",
+  "theme_color": "#2dd4bf",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
