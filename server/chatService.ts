@@ -7,7 +7,7 @@ import {
 } from '../src/utils/portfolioLogic.ts';
 
 export const MAX_CHAT_BODY_BYTES = 16 * 1024;
-export const DEFAULT_GEMINI_MODEL = 'gemini-helium';
+export const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 
 export const SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
