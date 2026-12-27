@@ -97,48 +97,116 @@ export function AIAssistant({ open, onOpenChange }: AIAssistantProps) {
     setInput('');
     setLoading(true);
 
+    let res: Response;
     try {
-      const res = await fetch('/api/chat', {
+      res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: validated.message }),
       });
-      const payload = (await res.json()) as {
-        response?: string;
-        error?: string;
-        mode?: 'local' | 'gemini' | 'fallback';
-      };
-
-      if (!res.ok) {
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: `err-${Date.now()}`,
-            role: 'assistant',
-            text: payload.error || 'The assistant could not process that request.',
-          },
-        ]);
-        return;
-      }
-
-      if (payload.mode) setResponseMode(payload.mode);
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: `asst-${Date.now()}`,
-          role: 'assistant',
-          text:
-            payload.response ||
-            'No answer was returned. Please try one of the suggested questions.',
-        },
-      ]);
     } catch {
       setMessages((prev) => [
         ...prev,
         {
           id: `net-${Date.now()}`,
           role: 'assistant',
-          text: 'Could not reach the assistant endpoint. You can still browse the projects and contact links directly on this page.',
+          text: 'Network error: could not reach the assistant endpoint (/api/chat). Check your connection and try again, or browse the projects and contact links directly on this page.',
+        },
+      ]);
+      setLoading(false);
+      return;
+    }
+
+    try {
+      const rawBody = await res.text();
+      let payload: {
+        response?: unknown;
+        error?: unknown;
+        mode?: unknown;
+      } | null = null;
+      let isValidJson = false;
+
+      if (rawBody.trim()) {
+        try {
+          const parsed: unknown = JSON.parse(rawBody);
+          if (parsed !== null && typeof parsed === 'object' && !Array.isArray(parsed)) {
+            payload = parsed as { response?: unknown; error?: unknown; mode?: unknown };
+            isValidJson = true;
+          }
+        } catch {
+          isValidJson = false;
+        }
+      }
+
+      if (!res.ok) {
+        const serverError =
+          isValidJson && typeof payload?.error === 'string' && payload.error.trim()
+            ? payload.error.trim()
+            : null;
+        const message = serverError
+          ? `Assistant error (HTTP ${res.status}): ${serverError}`
+          : !isValidJson
+            ? `Assistant endpoint returned HTTP ${res.status} with an invalid (non-JSON) response. The /api/chat route may be unavailable or misconfigured.`
+            : `Assistant endpoint returned HTTP ${res.status}. Please try again shortly.`;
+
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `http-${Date.now()}`,
+            role: 'assistant',
+            text: message,
+          },
+        ]);
+        return;
+      }
+
+      if (!isValidJson || !payload) {
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `json-${Date.now()}`,
+            role: 'assistant',
+            text: `Invalid JSON response received from the assistant endpoint (/api/chat, HTTP ${res.status}).`,
+          },
+        ]);
+        return;
+      }
+
+      if (
+        payload.mode === 'local' ||
+        payload.mode === 'gemini' ||
+        payload.mode === 'fallback'
+      ) {
+        setResponseMode(payload.mode);
+      }
+
+      if (typeof payload.response !== 'string' || !payload.response.trim()) {
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `shape-${Date.now()}`,
+            role: 'assistant',
+            text: 'The assistant endpoint returned an unexpected JSON payload without a response message.',
+          },
+        ]);
+        return;
+      }
+
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `asst-${Date.now()}`,
+          role: 'assistant',
+          text: payload.response as string,
+        },
+      ]);
+    } catch {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `read-${Date.now()}`,
+          role: 'assistant',
+          text: `Failed to read the response from the assistant endpoint (/api/chat, HTTP ${res.status}).`,
         },
       ]);
     } finally {

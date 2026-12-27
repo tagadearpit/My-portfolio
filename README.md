@@ -4,7 +4,7 @@ An immersive, interactive 3D engineering portfolio built to showcase work across
 
 The experience is designed as a connected digital engineering facility rather than a conventional portfolio page. Visitors can move between spatial zones, inspect interactive 3D hotspots, explore project environments, browse the project archive, and contact Arpit.
 
-**Live portfolio:** https://www.arpittagade.xyz  
+**Live portfolio:** https://tagadearpit.vercel.app  
 **GitHub:** https://github.com/tagadearpit  
 **LinkedIn:** https://www.linkedin.com/in/tagadearpit
 

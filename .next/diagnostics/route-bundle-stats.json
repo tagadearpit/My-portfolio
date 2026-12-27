@@ -1,0 +1,27 @@
+[
+  {
+    "route": "/",
+    "firstLoadUncompressedJsBytes": 650940,
+    "firstLoadChunkPaths": [
+      ".next/static/chunks/1z6x88ihszho0.js",
+      ".next/static/chunks/158myu8e_yme3.js",
+      ".next/static/chunks/2qwefpm59bnfd.js",
+      ".next/static/chunks/1ee4c-6fpawm5.js",
+      ".next/static/chunks/3gnh-fwbho-31.js",
+      ".next/static/chunks/14podnilsu8gn.js",
+      ".next/static/chunks/turbopack-2ohi99_9cq9i4.js"
+    ]
+  },
+  {
+    "route": "/_not-found",
+    "firstLoadUncompressedJsBytes": 519730,
+    "firstLoadChunkPaths": [
+      ".next/static/chunks/1z6x88ihszho0.js",
+      ".next/static/chunks/158myu8e_yme3.js",
+      ".next/static/chunks/1ee4c-6fpawm5.js",
+      ".next/static/chunks/3gnh-fwbho-31.js",
+      ".next/static/chunks/14podnilsu8gn.js",
+      ".next/static/chunks/turbopack-2ohi99_9cq9i4.js"
+    ]
+  }
+]
